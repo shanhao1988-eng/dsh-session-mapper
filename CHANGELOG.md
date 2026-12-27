@@ -23,6 +23,9 @@ semantic versioning.
 
 - The GitHub default README is now Chinese (`README.md`). The English README
   moved to `README.en.md`, with language links updated across the docs.
+- Expanded the "Why I built this" story with the problem of unreadable,
+  title-only conversation lists and the map's ability to let you visually
+  rewind a line of thinking.
 
 ## [0.10.10] - 2026-12-27
 

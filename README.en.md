@@ -22,6 +22,8 @@ I built Session Mapper for two situations I kept running into while working with
 
 **When one test run uncovers several problems.** While building small projects, a test or review often turns up several bugs and improvement ideas at once. Starting from the same clean development conversation, I want to fork separate sessions for each fix or direction, instead of stacking every change into one long, mixed-up thread.
 
+**When the session list is just a column of titles.** In other AI tools, I found flat conversation lists almost useless. Come back later and every title looks unfamiliar; I cannot remember from a title alone what we talked about or where the thinking went. Session Mapper gives that history a shape. Following the links between forks, references, and knowledge lets me visually “rewind” to the moment—seeing where a question started, where it branched, and what it left behind, instead of guessing from titles.
+
 At its core, Session Mapper is about one thing: **giving you control over your context.** You decide when to branch, which earlier session to continue from, and which conclusions to keep. As the work grows, the map becomes a picture of how a topic was explored or how a project evolved—a visual memory you can come back to when you maintain or extend it later.
 
 That is also what I get from it: a clean starting point for every direction, a way to remember how the work developed, and a home for the conclusions worth carrying into the next conversation.
