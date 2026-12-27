@@ -20,6 +20,7 @@
 
 - [ ] `npm test`
 - [ ] `npm run check`
+- [ ] `npm run smoke:dsh` (optional; when a local DSH install is available)
 - [ ] Manual check in DSH (required for UI, native integration, or RPC changes)
   - DSH version / OS / steps:
 

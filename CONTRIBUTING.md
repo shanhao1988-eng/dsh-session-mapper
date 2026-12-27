@@ -33,14 +33,18 @@ npm test
 npm run check
 ```
 
-- `npm test` runs the Node built-in test runner over `test/*.test.mjs`. At v0.10.10 the suite has
-  333 tests and takes roughly 9 seconds on a local Windows machine. It does not start DSH, open a
+- `npm test` runs the Node built-in test runner over `test/*.test.mjs`. The suite has
+  336 tests and takes roughly 9 seconds on a local Windows machine. It does not start DSH, open a
   browser, call a model, or require network access.
 - `npm run check` runs `scripts/manifest-integrity.mjs`. It checks for UTF-8 BOMs, strict JSON
   parsing, version consistency (`package.json`, `client.js`, `lib/util.js`), the lower-bound-only
   `engines.dsh`, the bundle patch, declared exports, and JavaScript syntax.
 - `npm pack --dry-run --json` lists the package contents without creating a tarball. Its `prepack`
   hook runs the check again.
+- Optional real-DSH smoke: `npm run smoke:dsh -- --cli "<path-to-dsh>"` (or set `DSH_CLI`). It
+  creates a throwaway `DSH_HOME` and profile, installs this checkout or a `--package` tarball,
+  boots DSH Web on loopback, and verifies the Host `ping` envelope plus the Client boot entry. It
+  uses no browser, model credentials, or real profile. See [docs/testing.md](docs/testing.md).
 - A real DSH instance is only needed for manual UI or integration checks. Use a **disposable DSH
   profile and a separate `DSH_HOME`** for those checks; never use your everyday profile, sessions,
   or credentials. Browser-level verification is performed by maintainers in an isolated environment.
@@ -131,7 +135,9 @@ npm run check
   handling, use portable expectations that work on both Windows and Ubuntu; avoid hardcoded
   separators or drive letters where `path.join` will do.
 - Run `npm test` and `npm run check` before opening a pull request. Neither command runs DSH, a
-  browser, or an end-to-end test.
+  browser, or an end-to-end test. When you have DSH installed, the optional
+  `npm run smoke:dsh` checks install/load/RPC wiring; UI and workflow changes still need a
+  synthetic browser/manual check as described in [docs/testing.md](docs/testing.md).
 
 ## Style and compatibility
 

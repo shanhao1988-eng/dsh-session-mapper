@@ -6,7 +6,7 @@
 [![CI](https://github.com/shanhao1988-eng/dsh-session-mapper/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shanhao1988-eng/dsh-session-mapper/actions/workflows/ci.yml)
 [![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3-6f42c1.svg)](docs/zh-CN/installation.md#兼容性)
 [![Version](https://img.shields.io/badge/version-0.10.10-0b7285.svg)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/tests-333%20passing-brightgreen.svg)](test)
+[![Tests](https://img.shields.io/badge/tests-336%20passing-brightgreen.svg)](test)
 
 给 DSH 会话一个位置：左栏三层会话树、可交互的关系地图，以及保存在工作区里、由你掌控的 Markdown 知识文档。
 
@@ -150,9 +150,12 @@ dsh plugin --profile <profile> add "<absolute-path-to>/dsh-session-mapper-0.10.1
 
 ```sh
 node --version      # Node.js 24
-npm test            # 333 个单元测试（约 9 秒）；不需要 DSH，也不需要 npm install
+npm test            # 336 个单元测试（约 9 秒）；不需要 DSH，也不需要 npm install
 npm run check       # manifest、BOM、版本一致性、语法检查
+npm run smoke:dsh -- --cli "<path-to-dsh>"   # 可选；使用临时 DSH_HOME
 ```
+
+`smoke:dsh` 需要本机安装好的 DSH 启动器（或设置 `DSH_CLI`），不进入 CI。它会初始化临时 profile、安装当前 checkout 或发布 tarball、在回环地址启动 DSH Web，并验证 Host `ping` RPC 与 Client 启动条目；不会使用你的真实 DSH home、凭据、模型或浏览器。详见[测试](docs/zh-CN/testing.md)。
 
 项目没有构建步骤，没有第三方运行时依赖。`client.js` 是一个给 DSH 浏览器 ModuleLoader 使用的单文件 React 模块；Host 代码在 `lib/` 下，是普通 ESM。需要真实 DSH 的浏览器级验证由维护者在隔离的 DSH home 中执行；贡献给仓库的测试必须保持自包含、无外部环境依赖。
 

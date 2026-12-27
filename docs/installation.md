@@ -119,6 +119,6 @@ Delete those directories yourself if you want to remove the plugin's data.
 | Tree mode hides DSH's native search or workspace management | Use the bottom-left **Native list** switch. This is the documented trade-off of tree mode; see [Usage](usage.md#sidebar-tree). |
 | Knowledge generation fails | Confirm a model/provider is configured in DSH. Check for `[dsh-session-mapper]` diagnostic lines; a provider/auth failure is not hidden as an empty draft. |
 
-For contributing and testing, see [CONTRIBUTING](../CONTRIBUTING.md) and
-[Architecture](architecture.md). For security-sensitive issues, follow
+For contributing and testing, see [CONTRIBUTING](../CONTRIBUTING.md),
+[Testing](testing.md), and [Architecture](architecture.md). For security-sensitive issues, follow
 [SECURITY](../SECURITY.md) rather than opening a public issue.

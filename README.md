@@ -6,7 +6,7 @@
 [![CI](https://github.com/shanhao1988-eng/dsh-session-mapper/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shanhao1988-eng/dsh-session-mapper/actions/workflows/ci.yml)
 [![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3-6f42c1.svg)](docs/installation.md#compatibility)
 [![Version](https://img.shields.io/badge/version-0.10.10-0b7285.svg)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/tests-333%20passing-brightgreen.svg)](test)
+[![Tests](https://img.shields.io/badge/tests-336%20passing-brightgreen.svg)](test)
 
 Session Mapper for DSH gives your sessions a place: a three-level sidebar tree, an interactive map of how conversations relate, and Markdown knowledge docs that live in your workspace.
 
@@ -150,9 +150,16 @@ See [SECURITY.md](SECURITY.md) for reporting vulnerabilities and the full trust 
 
 ```sh
 node --version      # Node.js 24
-npm test            # 333 unit tests (~9 s); no DSH or npm install needed
+npm test            # 336 unit tests (~9 s); no DSH or npm install needed
 npm run check       # manifest, BOM, version consistency, syntax
+npm run smoke:dsh -- --cli "<path-to-dsh>"   # optional; uses a throwaway DSH_HOME
 ```
+
+`smoke:dsh` requires a local DSH launcher (or `DSH_CLI`) and is not part of CI.
+It initializes a disposable profile, installs this checkout or a release
+tarball, boots DSH Web on loopback, and verifies the Host `ping` RPC plus the
+Client boot entry. It does not use your real DSH home, credentials, model, or
+browser. See [Testing](docs/testing.md).
 
 There is no build step and no third-party dependency. `client.js` is a single browser ModuleLoader file that receives React from DSH; Host code is plain ESM under `lib/`. Browser-level verification that needs a real DSH instance is run by maintainers with an isolated DSH home; the contributed test suite must stay hermetic.
 

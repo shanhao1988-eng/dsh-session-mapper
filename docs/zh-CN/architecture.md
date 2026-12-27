@@ -190,4 +190,4 @@ Session Mapper 不调用会话追加 API，不新增事件类型，也不写入 
 
 ## 测试
 
-提交的测试套件是自包含的：333 个 `node:test` 用例使用伪造的 Cordis 上下文覆盖 Host 模块，并使用 React/DOM 桩覆盖 Client 模型。不需要安装 DSH、浏览器、网络或真实凭据。针对已安装 DSH 构建的浏览器端到端检查由维护者单独运行，不属于必需的 PR CI；详见[贡献指南](../../CONTRIBUTING.zh-CN.md#测试)。
+提交的测试套件是自包含的：336 个 `node:test` 用例使用伪造的 Cordis 上下文覆盖 Host 模块，并使用 React/DOM 桩覆盖 Client 模型。不需要安装 DSH、浏览器、网络或真实凭据。针对已安装 DSH 构建的浏览器端到端检查由维护者单独运行，不属于必需的 PR CI。可选的 `npm run smoke:dsh` 会在本机 DSH 上检查包安装、Host RPC 与 Client 启动接线；详见[测试](testing.md)。

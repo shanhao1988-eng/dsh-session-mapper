@@ -8,6 +8,7 @@
 | [使用](usage.md) | 左栏树、地图、工作区切换、状态/未读、派生/标题、知识、设置、快捷键 |
 | [架构](architecture.md) | Host/Client 模块、DSH 扩展点、数据流、兼容分支、安全边界 |
 | [参考](reference.md) | RPC 端点与错误码、配置、存储格式、DOM/槽位接入、测试钩子 |
+| [测试](testing.md) | 单元测试、可选真实 DSH smoke、手动浏览器检查清单、测试规则 |
 
 项目级指南在仓库根目录：
 [README](../../README.zh-CN.md) · [贡献指南](../../CONTRIBUTING.zh-CN.md) ·

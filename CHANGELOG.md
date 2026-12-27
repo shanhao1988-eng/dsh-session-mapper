@@ -6,6 +6,15 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Optional real-DSH smoke test: `npm run smoke:dsh` / `scripts/smoke-dsh.mjs`.
+  It creates a disposable `DSH_HOME` and profile, installs the package under
+  test, boots DSH Web on loopback, verifies the Host `ping` envelope and the
+  Client boot entry, and cleans up. No browser, model credentials, or real
+  DSH profile are used. It is manual-only and not part of PR CI.
+- Unit tests for the smoke script's argument and launch-line parsing.
+
 ## [0.10.10] - 2026-12-27
 
 First public release.

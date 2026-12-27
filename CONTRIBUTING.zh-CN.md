@@ -28,11 +28,13 @@ npm test
 npm run check
 ```
 
-- `npm test` 用 Node 内置测试运行器执行 `test/*.test.mjs`。截至 v0.10.10，本机 Windows 上运行 333 个测试约需 9 秒。它不启动 DSH、不打开浏览器、不调用模型，也不需要联网。
+- `npm test` 用 Node 内置测试运行器执行 `test/*.test.mjs`。当前共 336 个测试，本机 Windows 上约需 9 秒。它不启动 DSH、不打开浏览器、不调用模型，也不需要联网。
 
 - `npm run check` 运行 `scripts/manifest-integrity.mjs`：检查 UTF-8 BOM、严格 JSON 解析、版本一致性（`package.json`、`client.js`、`lib/util.js`）、`engines.dsh` 仅设下界、bundle patch、声明的导出和 JavaScript 语法。
 
 - `npm pack --dry-run --json` 只列出包内容，不生成 `.tgz`；它的 `prepack` 钩子会再跑一次检查。
+
+- 可选的真实 DSH smoke：`npm run smoke:dsh -- --cli "<dsh 启动器路径>"`（也可以设置 `DSH_CLI`）。它会创建一次性 `DSH_HOME` 和 profile，安装当前项目或 `--package` 指定的 tarball，在回环地址启动 DSH Web，并验证 Host `ping` 信封及 Client 启动条目；不使用浏览器、模型凭据或真实 profile。详见[测试](docs/zh-CN/testing.md)。
 
 - 只有手动 UI 或集成检查才需要真实 DSH。请使用**一次性 DSH profile 和独立的 `DSH_HOME`**，绝不要指向你日常使用的 profile、会话或凭据。浏览器级验证由维护者在隔离环境中执行；提交到仓库的测试必须自包含。
 
@@ -92,7 +94,7 @@ npm run check
 
 - 修复 bug 应补一个修前会失败的回归测试。新的 RPC 端点至少覆盖成功信封、校验失败和相关的边界或错误情况。路径处理测试要能在 Windows 和 Ubuntu 上通过；能用 `path.join` 时不要硬编码分隔符或盘符。
 
-- 提 PR 前运行 `npm test` 和 `npm run check`。这两条命令都不启动 DSH、浏览器或端到端测试。
+- 提 PR 前运行 `npm test` 和 `npm run check`。这两条命令都不启动 DSH、浏览器或端到端测试。如果本机有 DSH，可选运行 `npm run smoke:dsh` 检查安装、加载与 RPC 接线；UI 和工作流改动仍需在合成数据上用浏览器/手动验证，见[测试](docs/zh-CN/testing.md)。
 
 ## 编码风格与兼容策略
 

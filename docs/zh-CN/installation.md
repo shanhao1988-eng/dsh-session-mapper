@@ -88,4 +88,4 @@ dsh plugin --profile desktop remove dsh-session-mapper
 | 树模式隐藏了 DSH 的原生搜索或工作区管理 | 使用左下角的**原生清单**开关。这是树模式已说明的取舍；详见[使用](usage.md#左栏树)。 |
 | 知识生成失败 | 确认已在 DSH 中配置模型/提供方。检查 `[dsh-session-mapper]` 诊断日志；提供方或认证失败不会以空草稿的形式被掩盖。 |
 
-如需参与贡献和测试，请参阅[贡献指南](../../CONTRIBUTING.zh-CN.md)和[架构](architecture.md)。对于安全敏感问题，请按 [SECURITY](../../SECURITY.md) 处理，而不是公开提交 issue。
+如需参与贡献和测试，请参阅[贡献指南](../../CONTRIBUTING.zh-CN.md)、[测试](testing.md)和[架构](architecture.md)。对于安全敏感问题，请按 [SECURITY](../../SECURITY.md) 处理，而不是公开提交 issue。

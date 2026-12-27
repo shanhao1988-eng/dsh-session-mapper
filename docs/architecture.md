@@ -253,9 +253,10 @@ present. Upgrades are validated on a pinned DSH instance before a release; see
 
 ## Testing
 
-The committed suite is self-contained: 333 `node:test` cases cover Host
+The committed suite is self-contained: 336 `node:test` cases cover Host
 modules with fake Cordis contexts and the Client model with React/DOM stubs. No
 DSH installation, browser, network, or real credentials are required. Browser
 end-to-end checks against an installed DSH build are run separately by
-maintainers and are not part of the required PR CI; see
-[CONTRIBUTING](../CONTRIBUTING.md#testing).
+maintainers and are not part of the required PR CI. An optional
+`npm run smoke:dsh` checks package installation, Host RPC, and Client boot
+wiring against a local DSH install; see [Testing](testing.md).
