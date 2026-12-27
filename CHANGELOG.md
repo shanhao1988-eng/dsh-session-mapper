@@ -19,6 +19,11 @@ semantic versioning.
   screenshots for branching, knowledge generation, knowledge mentions, and the
   resulting map.
 
+### Changed
+
+- The GitHub default README is now Chinese (`README.md`). The English README
+  moved to `README.en.md`, with language links updated across the docs.
+
 ## [0.10.10] - 2026-12-27
 
 First public release.

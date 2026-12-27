@@ -11,7 +11,7 @@
 | [测试](testing.md) | 单元测试、可选真实 DSH smoke、手动浏览器检查清单、测试规则 |
 
 项目级指南在仓库根目录：
-[README](../../README.zh-CN.md) · [贡献指南](../../CONTRIBUTING.zh-CN.md) ·
+[README](../../README.md) · [贡献指南](../../CONTRIBUTING.zh-CN.md) ·
 [安全](../../SECURITY.md) · [支持](../../SUPPORT.md) ·
 [行为准则](../../CODE_OF_CONDUCT.md) · [变更日志](../../CHANGELOG.md)（部分为英文原文）。
 

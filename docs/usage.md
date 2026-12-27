@@ -259,7 +259,7 @@ so no command is keyboard-only.
 
 ## Limits
 
-See [README § Compatibility and known limitations](../README.md#compatibility-and-known-limitations)
+See [README § Compatibility and known limitations](../README.en.md#compatibility-and-known-limitations)
 for the concise list. The most important limits are: one workspace per map
 view, no message-level fork, native sidebar features unavailable while tree
 mode is active, references eventually consistent, and knowledge generation

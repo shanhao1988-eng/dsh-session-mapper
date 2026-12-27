@@ -7,8 +7,8 @@ paid support and no guaranteed response time. The
 
 ## Before asking
 
-1. Read [README.md](README.md) and the [documentation index](docs/README.md)
-   (中文文档见 [docs/zh-CN/README.md](docs/zh-CN/README.md)).
+1. Read [README.en.md](README.en.md) and the [documentation index](docs/README.md)
+   (简体中文 README 见 [README.md](README.md)，中文文档见 [docs/zh-CN/README.md](docs/zh-CN/README.md)).
 2. Check [CHANGELOG.md](CHANGELOG.md) and make sure you are on the latest
    release. Security fixes target the latest 0.10.x release.
 3. Search existing issues and pull requests; your question may already be

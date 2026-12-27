@@ -11,7 +11,7 @@
 | [Testing](testing.md) | Unit suite, optional real-DSH smoke test, manual browser checklist, test rules |
 
 Project-level guides live at the repository root:
-[README](../README.md) · [Contributing](../CONTRIBUTING.md) ·
+[README](../README.en.md) · [Contributing](../CONTRIBUTING.md) ·
 [Security](../SECURITY.md) · [Support](../SUPPORT.md) ·
 [Code of Conduct](../CODE_OF_CONDUCT.md) · [Changelog](../CHANGELOG.md).
 

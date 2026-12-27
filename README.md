@@ -1,198 +1,191 @@
-# Session Mapper for DSH
+# Session Mapper for DSH（DSH 会话地图插件）
 
-**English** | [简体中文](README.zh-CN.md)
+[English](README.en.md) | **简体中文**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/shanhao1988-eng/dsh-session-mapper/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shanhao1988-eng/dsh-session-mapper/actions/workflows/ci.yml)
-[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3-6f42c1.svg)](docs/installation.md#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3-6f42c1.svg)](docs/zh-CN/installation.md#兼容性)
 [![Version](https://img.shields.io/badge/version-0.10.10-0b7285.svg)](CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/tests-336%20passing-brightgreen.svg)](test)
 
-Session Mapper for DSH gives your sessions a place: a three-level sidebar tree, an interactive map of how conversations relate, and Markdown knowledge docs that live in your workspace.
+给 DSH 会话一个位置：左栏三层会话树、可交互的关系地图，以及保存在工作区里、由你掌控的 Markdown 知识文档。
 
-It is a community plugin for DeepSeek Harness (DSH). Chat, sessions, `@` mentions, previews, and prompts stay native. Session Mapper adds the structure around them so you can find the right thread, fork the next branch, and keep what you learned.
+这是一个面向 DeepSeek Harness（DSH）的社区插件。聊天、会话、`@` 提及、原生预览与执行仍由 DSH 自己完成；Session Mapper 只加上它们之间的结构——让你找回上次那条线、从旧节点派生下一步，并留下已经想清楚的结论。
 
-![Session Mapper map: a main session, two forked branches, and two knowledge cards](docs/assets/screenshots/usage-map.png)
+![Session Mapper 地图：一个主会话、两个派生分支和两张知识卡](docs/assets/screenshots/usage-map.png)
 
-## Why I built this
+## 我为什么做这个插件
 
-I built Session Mapper for two situations I kept running into while working with AI.
+做这个插件，是因为我在和 AI 一起工作的过程中，反复遇到两种情况。
 
-**When one reply sparks several ideas.** A single AI answer often gives me more than one promising thread to follow. In a normal chat I had to chase them one after another inside the same context, which made it hard to stay open-minded and follow every lead. I wanted to fork a child session from that point and explore different directions without derailing the original conversation.
+**一次回复，冒出好几个想法。** 和 AI 聊天时，它的一次回答常常会带出不止一条值得继续追的线索。正常聊天里，我只能顺着同一个上下文一条一条聊，思路容易被限制住，别的念头要么等着，要么就忘了。我希望能从当前会话派生一个子会话，把不同的方向分开聊，同时不弄乱原来的对话。
 
-**When one test run uncovers several problems.** While building small projects, a test or review often turns up several bugs and improvement ideas at once. Starting from the same clean development conversation, I want to fork separate sessions for each fix or direction, instead of stacking every change into one long, mixed-up thread.
+**一次测试，发现好几个问题。** 做小项目时，一轮测试或评审往往会同时冒出来几个 bug 和改进方向。我希望从一个比较干净的开发会话出发，给每个修改各派生一个子会话，而不是把所有改动都堆进同一条越来越长的对话。
 
-At its core, Session Mapper is about one thing: **giving you control over your context.** You decide when to branch, which earlier session to continue from, and which conclusions to keep. As the work grows, the map becomes a picture of how a topic was explored or how a project evolved—a visual memory you can come back to when you maintain or extend it later.
+所以，Session Mapper 的核心其实就一件事：**把上下文的决定权交还给用户。** 什么时候分叉、从哪个历史会话继续、哪些结论要留下，都由你决定。会话多起来以后，地图会变成一段话题如何展开、一个项目如何演进的图景——帮你回忆起自己和 AI 一路是怎么走过来的，也方便以后再维护、继续演进。
 
-That is also what I get from it: a clean starting point for every direction, a way to remember how the work developed, and a home for the conclusions worth carrying into the next conversation.
+这也是我自己用它的收益：每个方向都有一个干净的起点，项目怎么发展有迹可循，值得留下的结论也能直接带到下一次对话里。
 
-Session Mapper helps you:
+它可以帮你：
 
-| You want to… | Session Mapper gives you… |
+| 你想做的事 | 它提供什么 |
 |---|---|
-| Find your way back | A three-level sidebar tree and a full-screen map of workspaces, sessions, and knowledge |
-| Continue from an earlier effort | Native fork, recorded lineage, `@session` references, and a reference chain on the map |
-| Keep conclusions | Workspace Markdown docs generated from conversations, readable and editable in the native preview |
-| Bring knowledge back into chat | A **Knowledge** section in the native `@` menu and native `@file` references |
-| See what needs attention | Native-style running, waiting, and unread states, with unread badges and map filters |
-| Stay in control of your data | No session-log writes, no telemetry, visible Markdown files, and a one-click return to the native session list |
+| 找回并接着做 | 左栏三层会话树 + 全屏会话地图，把工作区、会话和知识放在同一张关系图里 |
+| 从已有工作继续 | 原生 fork、插件自记的派生血缘、`@session` 引用，以及地图上的引用链 |
+| 留下结论 | 工作区 Markdown 知识文档；由对话生成，在原生预览中阅读和编辑 |
+| 把知识带回对话 | 输入框 `@` 菜单最前面的「知识」分类，插入原生 `@file` 引用 |
+| 知道谁在等我 | 与原生一致的运行中 / 待回答 / 待阅读状态；入口未读徽标与地图筛选 |
+| 数据自己掌握 | 不写 session 日志、无遥测、知识是普通可见文件；一键切回原生会话清单 |
 
-## Quick start
+## 快速开始
 
-### Requirements
+### 环境要求
 
-- DSH Desktop with the plugin manager (or the bundled `dsh` CLI).
-- **Validated:** DSH Desktop `0.4.0-rc.1` on Windows 11.
-- **Declared compatibility:** `engines.dsh >= 0.2.1-rc.3` (no upper bound). Other DSH releases and operating systems have not been validated in this release; see [Compatibility](docs/installation.md#compatibility).
-- Development needs Node.js 24. The plugin itself has no build step and no npm runtime dependencies.
+- 带插件管理器的 DSH Desktop（也可以使用随附的 `dsh` CLI）。
+- **已验证：** Windows 11 上的 DSH Desktop `0.4.0-rc.1`。
+- **声明兼容范围：** `engines.dsh >= 0.2.1-rc.3`（不设上界）。其他 DSH 版本与操作系统未在本版本中验证，详见[兼容性](docs/zh-CN/installation.md#兼容性)。
+- 参与开发需要 Node.js 24。插件本身没有构建步骤，也没有 npm 运行时依赖。
 
-This is the first public release. It is distributed through GitHub Releases, **not npm**.
+这是首个公开版本，通过 GitHub Releases 分发，**暂不发布到 npm**。
 
-### Install
+### 安装
 
-**Option A · From a clone (recommended for contributors and DSH Desktop):**
+**方式 A：克隆仓库（贡献者和 DSH Desktop 推荐）**
 
 ```sh
 git clone https://github.com/shanhao1988-eng/dsh-session-mapper.git
 ```
 
-Then, in DSH Desktop: **Plugins → Add plugin → Install third-party plugin**, and enter the **absolute path** to the cloned folder. Enable Session Mapper if DSH asks.
+在 DSH Desktop 中打开 **插件 → 添加插件 → 安装第三方插件**，填写克隆目录的**绝对路径**。如果 DSH 询问是否启用，选择启用。
 
-**Option B · From a release tarball:**
+**方式 B：从 Release 安装 `.tgz`**
 
-Download `dsh-session-mapper-0.10.10.tgz` from [GitHub Releases](https://github.com/shanhao1988-eng/dsh-session-mapper/releases). Install that file through the plugin manager, or from a terminal:
+从 [GitHub Releases](https://github.com/shanhao1988-eng/dsh-session-mapper/releases) 下载 `dsh-session-mapper-0.10.10.tgz`，在插件管理器中选择该文件安装；或在终端执行：
 
 ```sh
 dsh plugin --profile <profile> add "<absolute-path-to>/dsh-session-mapper-0.10.10.tgz"
 ```
 
-> The Desktop profile is managed by the desktop application. Close DSH Desktop completely before using the CLI to install into that profile, and open it again afterwards. The plugin page's graphical installer is the usual route on Desktop.
+> Desktop profile 由桌面应用独占管理。用 CLI 安装到该 profile 前，请**完全退出 DSH Desktop**，安装后再启动。桌面端通常直接使用插件页面的图形安装入口。
 
-After enabling the plugin, the sidebar shows **Session Map** (会话地图 in the Chinese UI) between Plugins and Automation. Open it to see the map, or press `Alt+M` on Desktop (`Ctrl+Alt+M` in the browser build) to toggle the map.
+插件启用后，侧栏「插件」与「自动化任务」之间会出现**会话地图**入口。点击打开地图；在 Desktop 上按 `Alt+M` 可以开关地图，浏览器 Web 端默认是 `Ctrl+Alt+M`，这些快捷键可以在「设置 → 快捷键」中修改。
 
-## How the key features work
+## 关键功能怎么用
 
-The screenshots below use a synthetic demo workspace called `personal-site`. No real conversations are shown.
+下面的截图来自一个合成演示工作区 `personal-site`，不包含任何真实对话。
 
-### 1. Branch a conversation
+### 1. 派生一个分支
 
-![Right-click a session card in the map to fork or summarize it](docs/assets/screenshots/usage-fork-menu.png)
+![在会话卡片上右键，可以派生子会话或总结知识](docs/assets/screenshots/usage-fork-menu.png)
 
-Open **Session Map** from the sidebar (or press `Alt+M` on Desktop), then right-click a session card or a tree row and choose **Fork session**. The child inherits the parent's context up to the last completed turn and opens as a normal DSH session; the parent stays as the clean baseline. Use `+` on a card or the tree menu to grow another branch. Give each branch a clear name so the map stays easy to read later.
+点击侧栏「会话地图」（Desktop 也可以按 `Alt+M`），在地图卡片或左栏树上右键一个会话，选择「派生子会话」。子会话会继承父会话到最近完成轮次为止的上下文，并像普通 DSH 会话一样打开；父会话则保持干净。卡片上的 `+` 或树里的菜单可以继续派生。建议给每个分支起一个清楚的名字，以后看地图会更轻松。
 
-### 2. Keep the conclusion as knowledge
+### 2. 把结论留成知识
 
-![The Summarize to knowledge dialog with title and notes](docs/assets/screenshots/usage-summarize-dialog.png)
+![总结知识对话框：填写文档标题和备注](docs/assets/screenshots/usage-summarize-dialog.png)
 
-Right-click a session or knowledge card and choose **Summarize to knowledge**. Give the document a title and, if you like, edit the note (the default asks for a concise, reusable knowledge entry). After you confirm, a placeholder card appears; when generation finishes it becomes a green knowledge card and a Markdown file in `<workspace>/session-map-knowledge/`. Double-click the card to read it in DSH's native preview, edit it from there, or write `[[Title]]` links between docs.
+在地图卡片或知识卡上右键，选择「总结知识」。给文档起个标题；备注可以沿用默认内容（它会要求模型生成精简、可复用的知识条目），也可以按自己的需要修改。确认后先出现占位卡，生成完成就变成一张绿色的知识卡，同时在 `<工作区>/session-map-knowledge/` 下保存一份 Markdown。双击知识卡可以用 DSH 原生预览阅读、编辑，也可以在文档正文里写 `[[标题]]` 把它们互相链接起来。
 
-### 3. Bring knowledge back into the conversation
+### 3. 把知识带回到对话
 
-![The @ menu with a Knowledge section for the workspace docs](docs/assets/screenshots/usage-mention-knowledge.png)
+![在输入框输入 @，最前面是当前工作区的知识文档](docs/assets/screenshots/usage-mention-knowledge.png)
 
-In any session, type `@` in the composer. The **Knowledge** section at the top lists this workspace's docs; keep typing to search (the demo searches for `清单`), pick a doc, and send. It is a native `@file` reference, so the model can read the file when needed. The map draws an orange dashed line from the conversation to the knowledge card, so you can see where it was reused.
+在任意会话的输入框里输入 `@`，菜单最前面的「知识」分类会列出当前工作区的文档；继续输入可以搜索（演示里输入的是 `清单`），选中后发送即可。它插入的是原生 `@file` 引用，模型需要时可以读取文件。地图上会出现一条从这次对话指向知识卡的橙色虚线，方便回看这份知识在哪里被用过。
 
-## What you get
+## 你会得到什么
 
-### Sidebar: three useful layers
+### 左栏：三层有用的会话关系
 
-<img src="docs/assets/screenshots/sidebar-tree.png" width="277" alt="Session Mapper sidebar tree showing a workspace root, current session, and two child sessions" />
+<img src="docs/assets/screenshots/sidebar-tree.png" width="277" alt="Session Mapper 左栏会话树：工作区根、当前会话和两个子会话" />
 
-- **Parent → current level → children.** The current level includes sibling sessions that share the same parent. Children of the current session are indented one level further with tree lines.
-- **Sorted by recent human input.** Sessions are ordered by the latest user prompt, not just background activity.
-- **Native-like states.** Spinner for running, green dot for unread, amber dot for waiting for your answer or approval. Idle sessions keep a subtle neutral dot in the tree.
-- **Unread tracking.** Unread counts appear on the sidebar entry; open a session to mark it read, or right-click to mark a session read/unread by hand. Map cards for unread sessions get a green wash.
-- **A way back.** A persistent footer switch toggles the native session list and the tree in either direction. The map also opens from the sidebar entry and from the configurable shortcut.
+- **父 → 当前层 → 子层。** 当前层包含当前会话和与它同父的兄弟会话；当前会话的子会话再缩进一级，并用树线连接。
+- **按最近的人类输入排序。** 同层会话按最新用户提问时间倒序，更容易找回刚刚在讨论的那条线。
+- **与原生一致的状态语言。** 运行中是原生 spinner，待读是绿点，等待你处理（审批、计划审阅、回答提问）是橘黄点；空闲会话在树里保留中性灰点。
+- **未读跟踪。** 侧栏入口显示未读数量；打开会话即清除未读，也可以右键手动「标为未读」或「标为已读」。地图里未读会话卡使用绿色整卡底色。
+- **随时能回去。** 左下角常驻开关在「原生清单 / 显示会话树」之间双向切换；地图也可从入口和快捷键打开。
 
-### Map: see the relationships
+### 地图：看清关系
 
-The map is one workspace per view, with a visible **workspace root** card on the left and an optional workspace switcher in the toolbar. It is not a free-form whiteboard: edges represent facts or your explicit layout decisions.
+地图一次展示一个工作区。最左侧是可见的**工作区根卡片**，工具栏可以即时切换要查看的工作区。它不是自由白板：边只来自事实，或者来自你明确的手工整理。
 
-| Edge | Meaning |
+| 边 | 含义 |
 |---|---|
-| Solid gray, arrow | **Fork** — a child session derived from its parent |
-| Solid green, arrow | **Knowledge** — a knowledge doc produced from a session or another doc |
-| Dashed orange | **Reference** — an `@session` mention, `@file` reference, or `[[wiki link]]` between knowledge docs |
-| Dashed gray | **Workspace root / manual parent** — top-level placement, or a parent you assigned by dragging a card |
+| 灰色实线箭头 | **派生 fork**：从父会话派生的子会话 |
+| 绿色实线箭头 | **知识产出**：从会话或另一篇知识生成的知识文档 |
+| 橙色虚线 | **引用**：`@session`、`@file` 引用，以及知识之间的 `[[wiki 链接]]` |
+| 灰色虚线 | **工作区根 / 手工挂靠**：一级节点，或你手动挂到某张卡片下的节点 |
 
-Highlights:
+亮点：
 
-- Drag top-level cards onto another card to assign a manual parent; drag back to the root card to clear it. This changes the visual structure, never native lineage.
-- Double-click any session card to return to that session. `+` derives a child; `⋯` opens actions such as summarize, rename, archive, and copy reference.
-- Search titles, tags, paths, and knowledge bodies; filter by type, unread, or other states; mark all read.
-- Zoom out to the overview to turn cards into dots while keeping labels readable and non-overlapping. Graphs above 80 nodes get a minimap.
-- Fit, auto-layout, refresh, settings, and a return-to-chat button live in the toolbar.
+- 把一级节点拖到另一张卡片上即可挂为子节点；拖回工作区根卡片可取消。手工挂靠只影响视图，不改变原生血缘。
+- 双击任意会话卡回到聊天；卡片 `＋` 派生子会话，`⋯` 打开总结知识、重命名、归档、复制引用等菜单。
+- 搜索会话标题、知识标题、标签、路径和知识正文；按类型、未读等状态过滤；支持「全部已读」。
+- 缩到总览时卡片变成点，但标题仍可见并自动避让；节点超过 80 时出现小地图。
+- 工具栏提供适应、自动布局、刷新、设置和返回会话。打开地图时视口会自动聚焦当前会话附近。
 
-### Knowledge: Markdown you own
+### 知识：属于你的 Markdown
 
-- **Summarize to knowledge** generates a draft with your configured DSH model, saves it into `<workspace>/session-map-knowledge/`, and adds a green card to the map. The default note asks for a concise, reusable knowledge entry.
-- A generated doc starts with frontmatter (title, timestamps, source, tags) and readable Markdown. The files are ordinary workspace files: back them up, diff them, or edit them outside DSH.
-- Knowledge docs open in **DSH's native Markdown preview** (right sidebar). The preview header gets an **Edit** action for plugin-managed docs, opening the plugin editor; saving updates the preview.
-- Link docs with Obsidian-style `[[Title]]`, `[[Title|alias]]`, `[[Title#heading]]`, or `![[Title]]`. The map draws those links as orange dashed references; `[[…]]` text itself remains literal in DSH's preview.
-- The **Knowledge** section at the top of the composer's `@` menu lists workspace docs (most recently modified first). Picking one inserts a native `@file` path.
-- Right-click a `.md` link in a conversation to **Adopt as knowledge for this session**. Right-click empty canvas to **Add existing knowledge**; the plugin's file picker copies a Markdown file into the knowledge directory and leaves the original untouched.
+- **总结知识**会通过你配置的 DSH 模型生成一篇草稿，保存到 `<工作区>/session-map-knowledge/`，并在地图里增加绿色知识卡。默认备注要求生成「精简、可复用」的知识条目。
+- 知识文档是普通的 Markdown 文件，带 frontmatter（标题、时间、来源、标签）。可以备份、diff，也可以用其他编辑器修改。
+- 知识卡双击后在**DSH 原生 Markdown 预览**中打开；原生预览页头会为插件管理的知识文档增加「编辑」入口，保存后预览自动刷新。
+- 支持 Obsidian 风格的 `[[标题]]`、`[[标题|别名]]`、`[[标题#锚点]]`、`![[嵌入]]`。它们在地图上显示为知识之间的橙色引用虚线；原生预览仍将 `[[…]]` 当普通文本展示。
+- 输入框 `@` 菜单最前面的「知识」分类列出当前工作区知识（按修改时间倒序），选择后插入原生 `@file` 路径。
+- 在对话中右键指向 `.md` 的链接，可「引申为本会话的知识条目」；在地图空白处右键「增加已有知识」，可在插件自带的文件浏览器中选一个 Markdown 文件。两种方式都只会**复制**文件到知识目录，不改动原文件。
 
-### Fork lineage and titles
+### 派生血缘与标题
 
-- Forking from the map or tree uses native `sessions.fork` at the latest completed turn and opens the child.
-- The default child title is `<parent>的子会话 YYYY-MM-DD HH:mm:ss` (the template is configurable; same-second collisions get a suffix). After the child's first message, a short generated title replaces it unless you renamed it manually.
-- DSH `0.2.2+` intentionally stopped recording `parentSession` on ordinary forks. Session Mapper records lineage **for forks it performs** in its sidecar, so the map and tree still show a parent-child connection. A fork created from DSH's own UI can be attached to a parent by dragging it on the map.
+- 从地图或左栏树派生时，插件使用原生 `sessions.fork`（默认最近完成轮次），并自动打开子会话。
+- 子会话默认标题是 `<父会话标题>的子会话 YYYY-MM-DD HH:mm:ss`（模板可配置；同一秒重复派生会追加 `#n`）。子会话发出第一句话后，会自动生成一个短标题替换默认标题；如果你手动改过名，插件不会覆盖。
+- DSH `0.2.2+` 起普通 fork 不再记录 `parentSession`。因此插件为自己执行的派生在 sidecar 里记录血缘，让地图和左栏树仍然显示父子关系。从 DSH 原生入口创建的 fork 不会自动连回；在地图上把子会话拖到父会话卡片上即可手工挂靠。
 
-## Data, privacy, and trust
+## 数据、隐私与信任边界
 
-| Data | Where | Notes |
+| 数据 | 位置 | 说明 |
 |---|---|---|
-| Sessions and messages | DSH session logs | Session Mapper does not write session events or add event types |
-| Knowledge docs | `<workspace>/session-map-knowledge/*.md` | Visible workspace files; `.trash/` keeps deletions; `.gitignore` inside discourages accidental commits |
-| Map layout, references, unread state, titles pending write-back | `$DSH_HOME/session-map/<workspaceKey>/map.json` and sibling files | Derived and rebuildable, except user layout/read-state preferences |
-| Settings | `$DSH_HOME/session-map/settings.json` and browser `localStorage` | UI preferences are per browser profile |
+| 会话与消息 | DSH 原生 session 日志 | 插件不写 session 事件、不新增事件类型 |
+| 知识文档 | `<工作区>/session-map-knowledge/*.md` | 可见的工作区文件；删除进入 `.trash/`；目录内 `.gitignore` 防止误提交 |
+| 地图布局、引用、未读状态、待写回标题 | `$DSH_HOME/session-map/<workspaceKey>/map.json` 及同目录文件 | 大多是派生数据，可从会话与知识重建；手工布局与本地已读状态会丢失 |
+| 设置 | `$DSH_HOME/session-map/settings.json` 与浏览器 `localStorage` | UI 偏好属于当前浏览器配置 |
 
-Persistent identifiers kept from earlier builds: `localStorage` keys still use the `dsh-session-map.*` prefix, the Host RPC channel is `/session-map`, and the knowledge directory is `session-map-knowledge/`. Renaming the package to `dsh-session-mapper` deliberately did not move or rename user data.
+为保持旧数据可用，部分持久化标识保留历史名称：`localStorage` 键仍是 `dsh-session-map.*` 前缀，Host RPC 通道仍叫 `/session-map`，知识目录仍叫 `session-map-knowledge/`。开源包名改为 `dsh-session-mapper` 时，没有移动或重命名用户数据。
 
-- **No telemetry and no external requests.** The Client talks only to the local DSH Host over the same-origin `/session-map` channel. Summaries and generated titles use the DSH model you configured, through `ctx.llm`; that content leaves your machine on the same path as normal chat.
-- **Local trust model.** The Host RPC is served only to peers already admitted by DSH's connection layer. Do not expose a DSH web server to an untrusted network.
-- **File browsing is real local access.** The canvas picker can list directory metadata outside the workspace (folders and `.md` files only), and adopting an external Markdown file copies it into the workspace (≤ 2 MiB). Originals are never moved or modified.
-- **Sidecar loss is recoverable.** If `map.json` is lost, the graph rebuilds from session logs and knowledge files. Manual positions and locally stored read state may be lost.
+- **无遥测、无外部请求。** 客户端只通过同源的 `/session-map` 通道与本地 DSH Host 通信。总结与自动标题使用你配置的 DSH 模型（`ctx.llm`），数据外发路径与正常聊天相同。
+- **本机信任模型。** Host RPC 只服务 DSH 连接层已经准入的 peer。不要把 DSH Web 端口暴露给不可信网络。
+- **文件浏览是真实的本地访问能力。** 地图里的「增加已有知识」可以浏览工作区外的目录元数据（只列文件夹与 `.md` 文件），通过外部路径引申 Markdown 时会把它复制进工作区（单文件 ≤ 2 MiB）。原文件不会被移动或修改。
+- **sidecar 可重建。** `map.json` 丢失后，图会从会话日志与知识文件重新建立；只有手工位置与本地已读状态可能丢失。
 
-See [SECURITY.md](SECURITY.md) for reporting vulnerabilities and the full trust boundary.
+安全报告方式与完整边界见 [SECURITY.md](SECURITY.md)。
 
-## Compatibility and known limitations
+## 兼容性与已知限制
 
-- **Validated:** DSH Desktop `0.4.0-rc.1`, Windows 11. `engines.dsh` declares `>= 0.2.1-rc.3`; the code keeps compatibility branches for older DSH releases, but they are not re-validated in every public release. macOS and Linux have not been validated with DSH Desktop.
-- **Tree mode trades native list features for structure.** While the tree replaces `sidebar.workspaces`, native search/grouping/pinning/drag-ordering and workspace management are unavailable in the sidebar. Use the persistent switch to return to the native list; the tree still offers open, fork, summarize, rename, archive, copy ID, and copy-as-context actions.
-- **References are eventually consistent.** New mentions update immediately; historical references are backfilled in the background. Large workspaces take longer to reach a complete index.
-- **One workspace per map view.** Switch workspaces from the toolbar; edges never cross workspaces.
-- **Fork boundary is the latest completed turn.** Message-level fork selection is not exposed in this release.
-- **Generated content depends on your model.** Knowledge drafts and automatic titles can be wrong or low quality; review knowledge before relying on it. The generating model must be configured in DSH.
-- **Read/unread state is local** to this DSH home and browser; it does not sync between machines.
-- **Placeholders are temporary.** While a knowledge entry is generating, its placeholder card lives in the client; refreshing the page loses the placeholder, though the Host draft remains briefly available.
-- **No npm package yet.** Installing from GitHub or a release tarball is supported; do not install the unrelated npm package with the old working name.
+- **已验证：** Windows 11 + DSH Desktop `0.4.0-rc.1`。`engines.dsh` 声明为 `>= 0.2.1-rc.3`；代码保留了针对旧 DSH 的兼容分支，但每个公开版本不会重新验证所有旧版本。macOS / Linux 上尚未用 DSH Desktop 实际验证。
+- **树模式会用结构换取一部分原生列表能力。** 树替换 `sidebar.workspaces` 时，侧栏里的原生搜索、分组、置顶、拖拽排序和工作区管理不可用。可随时通过常驻开关切回原生清单；树内仍提供打开、派生、总结知识、重命名、归档、复制 ID 与「作为上下文」。
+- **引用关系最终一致。** 新消息里的引用立即更新；历史会话的引用由后台回填。大工作区需要一些时间才能索引完整。
+- **地图一次只显示一个工作区。** 工具栏可切换工作区，不会跨工作区连线。
+- **派生边界是最近完成轮次。** 当前版本没有开放消息级 fork 选择。
+- **生成内容取决于你的模型。** 知识草稿与自动标题可能出错或质量不佳，重要结论请先审阅。生成前需要在 DSH 中配置好模型。
+- **未读状态是本地状态。** 存在本机 DSH 数据目录与浏览器中，不跨设备同步。
+- **生成占位卡是临时的。** 知识还在生成时，占位卡只存在于当前页面；刷新会丢失占位卡，Host 草稿会短时间保留，可以重新生成。
+- **暂未发布 npm 包。** 请从 GitHub 或 Release 的 `.tgz` 安装；不要安装 npm 上同名旧包。
 
-## Development
+## 开发
 
 ```sh
 node --version      # Node.js 24
-npm test            # 336 unit tests (~9 s); no DSH or npm install needed
-npm run check       # manifest, BOM, version consistency, syntax
-npm run smoke:dsh -- --cli "<path-to-dsh>"   # optional; uses a throwaway DSH_HOME
+npm test            # 336 个单元测试（约 9 秒）；不需要 DSH，也不需要 npm install
+npm run check       # manifest、BOM、版本一致性、语法检查
+npm run smoke:dsh -- --cli "<path-to-dsh>"   # 可选；使用临时 DSH_HOME
 ```
 
-`smoke:dsh` requires a local DSH launcher (or `DSH_CLI`) and is not part of CI.
-It initializes a disposable profile, installs this checkout or a release
-tarball, boots DSH Web on loopback, and verifies the Host `ping` RPC plus the
-Client boot entry. It does not use your real DSH home, credentials, model, or
-browser. See [Testing](docs/testing.md).
+`smoke:dsh` 需要本机安装好的 DSH 启动器（或设置 `DSH_CLI`），不进入 CI。它会初始化临时 profile、安装当前 checkout 或发布 tarball、在回环地址启动 DSH Web，并验证 Host `ping` RPC 与 Client 启动条目；不会使用你的真实 DSH home、凭据、模型或浏览器。详见[测试](docs/zh-CN/testing.md)。
 
-There is no build step and no third-party dependency. `client.js` is a single browser ModuleLoader file that receives React from DSH; Host code is plain ESM under `lib/`. Browser-level verification that needs a real DSH instance is run by maintainers with an isolated DSH home; the contributed test suite must stay hermetic.
+项目没有构建步骤，没有第三方运行时依赖。`client.js` 是一个给 DSH 浏览器 ModuleLoader 使用的单文件 React 模块；Host 代码在 `lib/` 下，是普通 ESM。需要真实 DSH 的浏览器级验证由维护者在隔离的 DSH home 中执行；贡献给仓库的测试必须保持自包含、无外部环境依赖。
 
-- [Contributing guide](CONTRIBUTING.md) · [中文贡献指南](CONTRIBUTING.zh-CN.md)
-- [Architecture](docs/architecture.md) and [Reference](docs/reference.md) for the module map, RPC surface, data formats, and extension points
-- [Documentation index](docs/README.md)
-- [Support](SUPPORT.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Changelog](CHANGELOG.md)
+- [架构说明](docs/zh-CN/architecture.md) · [参考手册](docs/zh-CN/reference.md)
+- [贡献指南](CONTRIBUTING.zh-CN.md) · [English](CONTRIBUTING.md)
+- [文档索引](docs/zh-CN/README.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) · [变更日志](CHANGELOG.md)
+- 欢迎用中文或英文提 Issue / PR。本项目与 DeepSeek 官方无关，也未获得官方背书；DSH 及相关商标归其权利人所有。
 
-Issues and pull requests are welcome in English or Chinese. This project is not affiliated with or endorsed by DeepSeek. DeepSeek Harness and its marks belong to their respective owners.
-
-## License
+## 许可证
 
 [MIT](LICENSE) © 2026 shanhao
