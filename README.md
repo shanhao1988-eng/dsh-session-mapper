@@ -3,6 +3,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/shanhao1988-eng/dsh-session-mapper/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shanhao1988-eng/dsh-session-mapper/actions/workflows/ci.yml)
 [![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3-6f42c1.svg)](docs/installation.md#compatibility)
 [![Version](https://img.shields.io/badge/version-0.10.10-0b7285.svg)](CHANGELOG.md)
 [![Tests](https://img.shields.io/badge/tests-333%20passing-brightgreen.svg)](test)
