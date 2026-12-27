@@ -1,0 +1,30 @@
+# Local-only working data: never publish credentials, session logs, or internal notes.
+.internal/
+.verify/
+.lead-scratch/
+verify/
+dist/
+
+# Package/build outputs
+*.tgz
+node_modules/
+**/node_modules/
+.npm/
+coverage/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Test temp dirs and editor/OS noise
+test/**/tmp/
+.DS_Store
+Thumbs.db
+*.log

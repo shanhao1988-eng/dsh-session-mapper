@@ -1,0 +1,59 @@
+name: Feature request
+description: Suggest an improvement or a new capability for Session Mapper.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. **English or 中文 welcome.**
+
+        For a large change, please be ready to discuss the approach before implementation. Include only synthetic data and redact any sensitive information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what gets in the way today?
+      placeholder: "As a ..., I want to ... so that ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should Session Mapper do? Describe the expected behavior, not only the implementation.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sidebar session tree
+        - Full-screen map
+        - Knowledge documents
+        - Host / RPC / data
+        - Internationalization or accessibility
+        - Documentation or tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches, existing workarounds, or related tools.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, examples, DSH version, or constraints. Use synthetic data; do not include secrets, real session logs, or unredacted screenshots.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and pull requests for this request.
+          required: true
+        - label: I would like to help test or implement this change.

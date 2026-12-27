@@ -1,0 +1,9 @@
+# Normalize text files; binaries are detected by Git.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.tgz binary
+*.zip binary

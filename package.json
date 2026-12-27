@@ -1,0 +1,81 @@
+{
+  "name": "dsh-session-mapper",
+  "version": "0.10.10",
+  "private": true,
+  "description": "Session Mapper for DSH: a three-level session tree, interactive relationship map, and Markdown knowledge docs that live in your workspace.",
+  "license": "MIT",
+  "author": {
+    "name": "shanhao",
+    "url": "https://github.com/shanhao1988-eng"
+  },
+  "homepage": "https://github.com/shanhao1988-eng/dsh-session-mapper#readme",
+  "bugs": {
+    "url": "https://github.com/shanhao1988-eng/dsh-session-mapper/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shanhao1988-eng/dsh-session-mapper.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis-plugin",
+    "session-management",
+    "conversation-history",
+    "session-tree",
+    "graph-visualization",
+    "knowledge-management",
+    "markdown",
+    "local-first"
+  ],
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "node scripts/manifest-integrity.mjs",
+    "verify": "npm test && npm run check",
+    "prepack": "npm run check"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.3"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/",
+    "cordis.patch.yml",
+    "locale/",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "docs/"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

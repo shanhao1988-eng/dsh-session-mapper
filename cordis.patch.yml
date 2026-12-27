@@ -1,0 +1,3 @@
+- insert:
+    - id: session-mapper
+      name: dsh-session-mapper

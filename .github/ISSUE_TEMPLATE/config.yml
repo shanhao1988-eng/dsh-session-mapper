@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation / 文档
+    url: https://github.com/shanhao1988-eng/dsh-session-mapper/blob/main/docs/README.md
+    about: Guides, architecture, compatibility, and usage notes. English and 中文 welcome.
+  - name: Support guide / 支持说明
+    url: https://github.com/shanhao1988-eng/dsh-session-mapper/blob/main/SUPPORT.md
+    about: Where to ask usage questions, report bugs, and request features. English and 中文 welcome.
+  - name: Private security report / 私下报告安全问题
+    url: https://github.com/shanhao1988-eng/dsh-session-mapper/security/advisories/new
+    about: Report vulnerabilities privately, never in a public issue. English and 中文 welcome.

@@ -1,0 +1,105 @@
+name: Bug report
+description: Report something that is broken or behaves differently than documented.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. **English or 中文 welcome.**
+
+        Please use synthetic data where possible and remove sensitive information before posting. Never include real session logs, credentials, tokens, API keys, or personal paths that have not been redacted. Security issues belong in a [private report](https://github.com/shanhao1988-eng/dsh-session-mapper/security/advisories/new), not here.
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH version
+      description: The exact version, for example from DSH's About or Settings page.
+      placeholder: "e.g. 0.4.0-rc.1"
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Session Mapper version
+      description: From package.json, the plugin page, or CHANGELOG.md.
+      placeholder: "e.g. 0.10.10"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: "e.g. Windows 11 24H2 (x64), Ubuntu 24.04, macOS 15"
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How was the plugin installed?
+      options:
+        - DSH Plugin Manager (local folder / clone)
+        - DSH Plugin Manager (release .tgz)
+        - dsh plugin ... add (local folder)
+        - dsh plugin ... add (release .tgz)
+        - Other (describe in additional context)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Sidebar session tree
+        - Full-screen map
+        - Knowledge documents
+        - Host / RPC / data
+        - Settings or restore behavior
+        - Plugin install or loading
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give minimal steps using synthetic sessions and files where possible.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include short error messages here.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs, screenshots, or recordings
+      description: Optional. Redact first; remove session IDs, local paths, usernames, tokens, API keys, and credentials.
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that may help, such as a workaround or whether a disposable DSH_HOME reproduces it.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and pull requests for this problem.
+          required: true
+        - label: I removed or replaced secrets, personal paths, session IDs, and other sensitive data from what I am sharing.
+          required: true
