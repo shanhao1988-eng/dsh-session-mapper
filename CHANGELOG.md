@@ -26,6 +26,8 @@ semantic versioning.
 - Expanded the "Why I built this" story with the problem of unreadable,
   title-only conversation lists and the map's ability to let you visually
   rewind a line of thinking.
+- Replaced the sidebar tree screenshot with the same synthetic `personal-site`
+  demo used by the workflow screenshots, so the examples tell one story.
 
 ## [0.10.10] - 2026-12-27
 
