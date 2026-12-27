@@ -62,6 +62,10 @@ The map is one workspace per view. A visible workspace-root card sits on the
 left; session and knowledge cards grow to its right. Blank sessions do not
 appear as nodes.
 
+![Demo map: a main session, two forked branches, and two knowledge docs](assets/screenshots/usage-map.png)
+
+*Demo workspace: one session branches into two topics; each branch produced a knowledge card (green edge).*
+
 | Card | Appearance |
 |---|---|
 | Workspace root | Root card; target when clearing a manual parent |
@@ -133,6 +137,10 @@ between machines.
 
 ## Fork, titles, and lineage
 
+![Right-click a session card to fork it or summarize it](assets/screenshots/usage-fork-menu.png)
+
+*Right-click a session card (or tree row) and choose **Fork session**. The parent stays as the clean baseline; the child continues from the latest completed turn.*
+
 - **Fork** uses the native fork at the latest completed turn and opens the new
   session. Forking from an archived source asks first. Empty or migrating
   sources show an explanation rather than silently falling back.
@@ -148,6 +156,10 @@ between machines.
   automatic parent; drag them onto a parent card to attach them visually.
 
 ## Knowledge
+
+![Summarize to knowledge dialog with title and notes](assets/screenshots/usage-summarize-dialog.png)
+
+*Summarize a session or knowledge card: give it a title, optionally edit the note, then generate.*
 
 ### Create and read
 
@@ -212,6 +224,10 @@ a **Knowledge** section at the top with the current workspace's knowledge docs,
 newest modified first. Type more to search by title or path, then pick an entry
 to insert a native `@file` reference. The model reads the file through DSH's
 normal file tools; the plugin does not inject the full document automatically.
+
+![The @ menu showing a Knowledge section above files and sessions](assets/screenshots/usage-mention-knowledge.png)
+
+*Type `@` and search (for example `清单` in the demo). The Knowledge section appears first; choosing a doc inserts a native `@file` reference.*
 
 ## Context and references
 

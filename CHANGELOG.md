@@ -14,6 +14,10 @@ semantic versioning.
   Client boot entry, and cleans up. No browser, model credentials, or real
   DSH profile are used. It is manual-only and not part of PR CI.
 - Unit tests for the smoke script's argument and launch-line parsing.
+- README introduction explaining why the project exists, the two main usage
+  scenarios, and how the key workflows work, illustrated with new synthetic
+  screenshots for branching, knowledge generation, knowledge mentions, and the
+  resulting map.
 
 ## [0.10.10] - 2026-12-27
 

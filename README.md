@@ -12,13 +12,21 @@ Session Mapper for DSH gives your sessions a place: a three-level sidebar tree, 
 
 It is a community plugin for DeepSeek Harness (DSH). Chat, sessions, `@` mentions, previews, and prompts stay native. Session Mapper adds the structure around them so you can find the right thread, fork the next branch, and keep what you learned.
 
-![Session Mapper map with session and knowledge cards](docs/assets/screenshots/hero-map.png)
+![Session Mapper map: a main session, two forked branches, and two knowledge cards](docs/assets/screenshots/usage-map.png)
 
-## Why Session Mapper?
+## Why I built this
 
-Long AI projects outgrow a flat chat list. You fork a session for a new question, come back a week later, and cannot remember which thread held the decision. The answer you worked out stays buried in a transcript.
+I built Session Mapper for two situations I kept running into while working with AI.
 
-Session Mapper turns that history into something you can navigate:
+**When one reply sparks several ideas.** A single AI answer often gives me more than one promising thread to follow. In a normal chat I had to chase them one after another inside the same context, which made it hard to stay open-minded and follow every lead. I wanted to fork a child session from that point and explore different directions without derailing the original conversation.
+
+**When one test run uncovers several problems.** While building small projects, a test or review often turns up several bugs and improvement ideas at once. Starting from the same clean development conversation, I want to fork separate sessions for each fix or direction, instead of stacking every change into one long, mixed-up thread.
+
+At its core, Session Mapper is about one thing: **giving you control over your context.** You decide when to branch, which earlier session to continue from, and which conclusions to keep. As the work grows, the map becomes a picture of how a topic was explored or how a project evolved—a visual memory you can come back to when you maintain or extend it later.
+
+That is also what I get from it: a clean starting point for every direction, a way to remember how the work developed, and a home for the conclusions worth carrying into the next conversation.
+
+Session Mapper helps you:
 
 | You want to… | Session Mapper gives you… |
 |---|---|
@@ -62,13 +70,27 @@ dsh plugin --profile <profile> add "<absolute-path-to>/dsh-session-mapper-0.10.1
 
 After enabling the plugin, the sidebar shows **Session Map** (会话地图 in the Chinese UI) between Plugins and Automation. Open it to see the map, or press `Alt+M` on Desktop (`Ctrl+Alt+M` in the browser build) to toggle the map.
 
-### First five minutes
+## How the key features work
 
-1. Open a workspace with a few sessions.
-2. Open **Session Map** from the sidebar. The map centers on your current session; drag to pan, scroll to zoom, and double-click a session card to return to chat.
-3. In the sidebar tree, use the persistent switch at the bottom left to return to the native list and back.
-4. Right-click a session in the map or tree and choose **Summarize to knowledge**. Review or accept the default note, then watch the placeholder card turn into a Markdown knowledge card.
-5. Start a new question and type `@` in the composer. The **Knowledge** section lists this workspace's docs; selecting one inserts a native `@file` reference.
+The screenshots below use a synthetic demo workspace called `personal-site`. No real conversations are shown.
+
+### 1. Branch a conversation
+
+![Right-click a session card in the map to fork or summarize it](docs/assets/screenshots/usage-fork-menu.png)
+
+Open **Session Map** from the sidebar (or press `Alt+M` on Desktop), then right-click a session card or a tree row and choose **Fork session**. The child inherits the parent's context up to the last completed turn and opens as a normal DSH session; the parent stays as the clean baseline. Use `+` on a card or the tree menu to grow another branch. Give each branch a clear name so the map stays easy to read later.
+
+### 2. Keep the conclusion as knowledge
+
+![The Summarize to knowledge dialog with title and notes](docs/assets/screenshots/usage-summarize-dialog.png)
+
+Right-click a session or knowledge card and choose **Summarize to knowledge**. Give the document a title and, if you like, edit the note (the default asks for a concise, reusable knowledge entry). After you confirm, a placeholder card appears; when generation finishes it becomes a green knowledge card and a Markdown file in `<workspace>/session-map-knowledge/`. Double-click the card to read it in DSH's native preview, edit it from there, or write `[[Title]]` links between docs.
+
+### 3. Bring knowledge back into the conversation
+
+![The @ menu with a Knowledge section for the workspace docs](docs/assets/screenshots/usage-mention-knowledge.png)
+
+In any session, type `@` in the composer. The **Knowledge** section at the top lists this workspace's docs; keep typing to search (the demo searches for `清单`), pick a doc, and send. It is a native `@file` reference, so the model can read the file when needed. The map draws an orange dashed line from the conversation to the knowledge card, so you can see where it was reused.
 
 ## What you get
 
