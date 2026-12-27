@@ -331,6 +331,12 @@ window.__ModuleLoader__.load({
         pickKnowledgeInvalidPath: '请选择一个 Markdown 文件',
         browseHint: '浏览本机文件夹，选择一个 Markdown 文件。它会复制进本工作区的知识目录，原文件不会被移动或修改。新知识卡片会出现在你右键的位置。',
         browseUp: '上一级',
+        browseShortcutWorkspace: '工作区',
+        browseShortcutKnowledge: '知识目录',
+        browseShortcutHome: '主目录',
+        browseShortcutDesktop: '桌面',
+        browseShortcutDocuments: '文档',
+        browseShortcutDownloads: '下载',
         browseRefresh: '刷新',
         browseAddress: '地址（输入绝对路径后回车）',
         browseThisPc: '此电脑',
@@ -555,6 +561,12 @@ window.__ModuleLoader__.load({
         browseHint:
           'Browse this machine and pick a Markdown file. It is copied into this workspace knowledge directory; the original is neither moved nor modified. The new knowledge card appears where you right-clicked.',
         browseUp: 'Up',
+        browseShortcutWorkspace: 'Workspace',
+        browseShortcutKnowledge: 'Knowledge directory',
+        browseShortcutHome: 'Home',
+        browseShortcutDesktop: 'Desktop',
+        browseShortcutDocuments: 'Documents',
+        browseShortcutDownloads: 'Downloads',
         browseRefresh: 'Refresh',
         browseAddress: 'Path (type an absolute path, then Enter)',
         browseThisPc: 'This PC',
@@ -6488,7 +6500,19 @@ body[data-ds-dark-theme] .dsm-row.is-current .dsm-tag-current{background:var(--d
       const selected = typeof state.selected === 'string' && state.selected !== '' ? state.selected : ''
       const entries = Array.isArray(state.entries) ? state.entries : []
       const roots = Array.isArray(state.roots) ? state.roots : []
-      const shortcuts = Array.isArray(state.shortcuts) ? state.shortcuts : []
+      const shortcutKeys = {
+        workspace: 'browseShortcutWorkspace',
+        knowledge: 'browseShortcutKnowledge',
+        home: 'browseShortcutHome',
+        desktop: 'browseShortcutDesktop',
+        documents: 'browseShortcutDocuments',
+        downloads: 'browseShortcutDownloads',
+      }
+      const shortcuts = (Array.isArray(state.shortcuts) ? state.shortcuts : []).map((shortcut) =>
+        Object.hasOwn(shortcutKeys, shortcut.id)
+          ? { ...shortcut, label: t(shortcutKeys[shortcut.id]) }
+          : shortcut,
+      )
       const crumbs = browseCrumbs(state.mode === 'dir' ? state.path : '', { rootLabel: t('browseThisPc') })
       const loadError = state.error ? browseErrorText(state.error, t) : null
       const navigate = (path) => {

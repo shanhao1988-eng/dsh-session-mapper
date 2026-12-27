@@ -19,6 +19,10 @@ semantic versioning.
   screenshots for branching, knowledge generation, knowledge mentions, and the
   resulting map.
 
+### Fixed
+
+- File picker shortcuts now follow the interface language. Custom shortcuts retain their Host labels.
+
 ### Changed
 
 - The GitHub default README is now Chinese (`README.md`). The English README
