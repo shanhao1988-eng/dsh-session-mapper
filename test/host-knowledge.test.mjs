@@ -272,7 +272,10 @@ test('matchMentionInRecords: exact relative path and unique-basename fallback', 
   ]
   const root = process.platform === 'win32' ? 'D:\\ws' : '/ws'
   assert.equal(matchMentionInRecords(records, 'session-map-knowledge/alpha.md', root)?.id, 'a')
-  assert.equal(matchMentionInRecords(records, 'SESSION-MAP-KNOWLEDGE/ALPHA.MD', root)?.id, 'a')
+  // Knowledge file names are case-sensitive on POSIX; Windows resolves them case-insensitively.
+  if (process.platform === 'win32') {
+    assert.equal(matchMentionInRecords(records, 'SESSION-MAP-KNOWLEDGE/ALPHA.MD', root)?.id, 'a')
+  }
   assert.equal(matchMentionInRecords(records, 'alpha.md', root)?.id, 'a')
   assert.equal(matchMentionInRecords(records, 'session-map-knowledge/alpha.md，并用一句话说明。', root)?.id, 'a')
   // Prose glued without any punctuation/whitespace: fall back to the `.md` boundary.
