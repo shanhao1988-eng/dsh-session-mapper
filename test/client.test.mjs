@@ -4958,10 +4958,10 @@ test('canvas browse: the picker opens in roots mode and carries the explorer DOM
   assert.ok(findDeep(tree, (node) => node.props?.['data-dsm-pick-selection'] === ''), 'empty [data-dsm-pick-selection] before a selection')
   // roots mode renders no entries and no file rows
   assert.equal(findDeep(tree, (node) => node.props?.['data-dsm-browse-entry'] !== undefined), undefined, 'no entries in roots mode')
-  // shortcuts come from the Host with their labels verbatim
+  // known shortcuts use the active locale
   const shortcut = findDeep(tree, (node) => node.props?.['data-dsm-browse-shortcut'] === 'workspace')
   assert.ok(shortcut, 'data-dsm-browse-shortcut="workspace"')
-  assert.equal(shortcut.children[0], '工作区', 'the Host label is shown verbatim')
+  assert.equal(shortcut.children[0], '工作区', 'the workspace label is localized')
   // 「此电脑」 is the first crumb and jumps back to the drive list
   const thisPc = findDeep(tree, (node) => node.props?.['data-dsm-crumb'] === '')
   assert.ok(thisPc, 'data-dsm-crumb="" = 此电脑')
@@ -5896,5 +5896,35 @@ test('rpc fallback: a Host business error does not retry over the direct channel
   } finally {
     globalThis.fetch = originalFetch
     fake.dispose()
+  }
+})
+
+test('canvas browse: localizes known shortcuts and preserves custom Host labels', async () => {
+  const labels = [
+    ['workspace', '工作区', 'Workspace'],
+    ['knowledge', '知识目录', 'Knowledge directory'],
+    ['home', '主目录', 'Home'],
+    ['desktop', '桌面', 'Desktop'],
+    ['documents', '文档', 'Documents'],
+    ['downloads', '下载', 'Downloads'],
+    ['custom', 'My folder', 'My folder'],
+  ]
+  const shortcuts = labels.map(([id]) => ({ id, label: id === 'custom' ? 'My folder' : 'Host', path: KNOWLEDGE_WS }))
+  const { fake, api } = applyFresh({
+    rpcCall: (endpoint) => endpoint === 'fs.browse'
+      ? { ok: true, value: { ...browseRootsValue(), shortcuts } }
+      : { ok: true, value: {} },
+  })
+  api.ui.openAddExistingKnowledge({ clientX: 300, clientY: 200, worldX: 100, worldY: 60 })
+  await flushAsync(4)
+  for (const active of ['en', 'zh']) {
+    fake.ctx.locale.getSnapshot = () => ({ active, revision: 2 })
+    const tree = renderPushedDialog(fake, 'knowledge-pick')
+    for (const [id, zh, en] of labels) {
+      const button = findDeep(tree, (node) => node.props?.['data-dsm-browse-shortcut'] === id)
+      assert.equal(button.children[0], active === 'en' ? en : zh)
+      assert.equal(button.props['data-dsm-browse-label'], button.children[0])
+      assert.equal(button.props['data-dsm-browse-path'], KNOWLEDGE_WS)
+    }
   }
 })
